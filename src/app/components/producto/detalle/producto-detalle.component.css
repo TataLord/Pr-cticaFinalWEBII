@@ -1,0 +1,307 @@
+/* ── Layout ──────────────────────────────────────────── */
+.detallePage {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding-bottom: 48px;
+}
+
+/* ── Breadcrumb / nav ────────────────────────────────── */
+.detalleNav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.backBtn {
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border-radius: 10px;
+}
+
+.breadCrumb {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  transition: opacity .15s;
+}
+.breadCrumb:hover { opacity: .75; }
+
+.breadSep {
+  color: var(--muted-2);
+  font-size: 13px;
+}
+
+.breadCurrent {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 280px;
+}
+
+/* ── Main card ───────────────────────────────────────── */
+.detalleCard {
+  display: grid;
+  grid-template-columns: minmax(0, 460px) 1fr;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+/* ── Image side ──────────────────────────────────────── */
+.detalleMedia {
+  position: relative;
+  background: #f3f4f6;
+  aspect-ratio: 4/3;
+  min-height: 320px;
+}
+
+.detalleImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.detalleBadge {
+  position: absolute;
+  left: 18px;
+  top: 18px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #ddd6fe;
+  background: #f5f3ff;
+  color: #5b21b6;
+  font-size: 12.5px;
+  font-weight: 700;
+  pointer-events: none;
+}
+.detalleBadge.out {
+  border-color: #fecaca;
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+/* ── Info side ───────────────────────────────────────── */
+.detalleInfo {
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.detalleTop {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.detalleName {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.25;
+  letter-spacing: -.02em;
+}
+
+.detallePrice {
+  font-size: 32px;
+  font-weight: 800;
+  color: #111827;
+  letter-spacing: -.02em;
+}
+
+/* ── Tags / chips ────────────────────────────────────── */
+.detalleMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* ── Stock row ───────────────────────────────────────── */
+.detalleStockRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.stockDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.stockDot.green { background: #22c55e; box-shadow: 0 0 0 3px rgba(34,197,94,.18); }
+.stockDot.red   { background: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,.18); }
+
+.stockText {
+  font-size: 14px;
+  color: var(--muted);
+}
+.stockText strong {
+  color: #16a34a;
+  font-weight: 700;
+}
+.outText { color: #b91c1c; }
+
+/* ── Description ─────────────────────────────────────── */
+.detalleDesc {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+  background: var(--card-strong);
+  border: 1px solid #ede9fe;
+  border-radius: 14px;
+}
+
+.detalleDesc h3 {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #374151;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+.detalleDesc p {
+  font-size: 14.5px;
+  line-height: 1.7;
+  color: #4b5563;
+  margin: 0;
+}
+
+/* ── Actions ─────────────────────────────────────────── */
+.detalleActions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: auto;
+}
+
+.actionBtn {
+  flex: 1;
+  min-width: 140px;
+  text-align: center;
+  justify-content: center;
+  font-size: 15px;
+  padding: 13px 20px;
+  border-radius: 12px;
+}
+
+/* ── Cart confirmation toast ─────────────────────────── */
+.cartToastLocal {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 12px;
+  color: #15803d;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+/* ── Admin note ──────────────────────────────────────── */
+.adminNote {
+  font-size: 13px;
+  color: var(--muted-2);
+  margin: 0;
+}
+
+/* ── State (loading / error) ─────────────────────────── */
+.detalleState {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 56px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow);
+}
+
+.detalleError h2 { color: var(--text); }
+.detalleError p  { color: var(--muted); }
+
+.errorIcon { font-size: 48px; line-height: 1; }
+
+/* ── Skeleton ────────────────────────────────────────── */
+.skeletonLayout {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 32px;
+  width: 100%;
+  max-width: 900px;
+  text-align: left;
+  padding: 0;
+}
+
+.skeletonImg {
+  aspect-ratio: 4/3;
+  border-radius: 14px;
+  background: linear-gradient(90deg, #f3f4f6, #ede9fe, #f3f4f6);
+  background-size: 240% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+
+.skeletonBody {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+}
+
+.skeletonLine {
+  height: 18px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #f3f4f6, #ede9fe, #f3f4f6);
+  background-size: 240% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+}
+.skeletonLine.wide   { width: 75%; height: 28px; }
+.skeletonLine.short  { width: 35%; height: 36px; }
+.skeletonLine.medium { width: 55%; }
+
+@keyframes shimmer {
+  0%   { background-position: 0% 0; }
+  100% { background-position: 100% 0; }
+}
+
+/* ── Responsive ──────────────────────────────────────── */
+@media (max-width: 860px) {
+  .detalleCard {
+    grid-template-columns: 1fr;
+  }
+
+  .detalleMedia {
+    aspect-ratio: 16/9;
+    min-height: 220px;
+  }
+
+  .detalleInfo {
+    padding: 24px 20px 28px;
+  }
+
+  .detalleName  { font-size: 22px; }
+  .detallePrice { font-size: 26px; }
+
+  .skeletonLayout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .detalleActions { flex-direction: column; }
+  .actionBtn { min-width: unset; }
+  .breadCurrent { max-width: 160px; }
+}

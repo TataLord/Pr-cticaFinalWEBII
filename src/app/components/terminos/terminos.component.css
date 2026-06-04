@@ -1,0 +1,133 @@
+.terminosPage {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 28px 16px 60px;
+}
+
+.terminosHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.backBtn {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+  border-color: #c4b5fd;
+}
+
+.terminosVersion {
+  font-size: 12.5px;
+  color: var(--muted-2);
+  font-weight: 600;
+}
+
+.terminosCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.terminosTitleBlock {
+  padding: 36px 40px 28px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(135deg, #f5f3ff, #ede9fe);
+}
+
+.terminosTitleBlock h1 {
+  font-size: 26px;
+  font-weight: 800;
+  color: #1f2937;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+
+.terminosSubtitle {
+  margin-top: 6px !important;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--primary) !important;
+}
+
+.terminosBody {
+  padding: 32px 40px 40px;
+  line-height: 1.75;
+  font-size: 14.5px;
+  color: #374151;
+}
+
+/* Estilos para el contenido parseado */
+.terminosBody :global(h1) {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+  margin: 32px 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #ede9fe;
+}
+
+.terminosBody :global(h2) {
+  font-size: 17px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 24px 0 10px;
+}
+
+.terminosBody :global(h3) {
+  font-size: 15px;
+  font-weight: 700;
+  color: #374151;
+  margin: 18px 0 8px;
+}
+
+.terminosBody :global(p) {
+  margin: 0 0 14px;
+  color: #374151;
+}
+
+.terminosBody :global(strong) {
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.terminosBody :global(ul) {
+  margin: 10px 0 16px 20px;
+  padding: 0;
+  list-style: disc;
+}
+
+.terminosBody :global(li) {
+  margin-bottom: 6px;
+  color: #374151;
+}
+
+.terminosState {
+  padding: 40px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.terminosState.error {
+  color: #b91c1c;
+}
+
+@media (max-width: 600px) {
+  .terminosTitleBlock {
+    padding: 24px 20px 20px;
+  }
+
+  .terminosBody {
+    padding: 24px 20px 32px;
+  }
+
+  .terminosTitleBlock h1 {
+    font-size: 20px;
+  }
+}

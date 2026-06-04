@@ -1,0 +1,332 @@
+<div class="perfilPage">
+
+  <!-- SIDEBAR -->
+  <aside class="perfilSidebar">
+    <div class="avatarCard">
+      <div class="avatarCircle">{{ userInitial() }}</div>
+      <div class="avatarInfo">
+        <strong class="avatarName">{{ user()?.nombre }} {{ user()?.apellido }}</strong>
+        <span class="avatarEmail">{{ user()?.correo }}</span>
+        @if (memberSince()) {
+          <span class="avatarSince">Miembro desde {{ memberSince() }}</span>
+        }
+      </div>
+    </div>
+
+    <nav class="sideNav">
+      <button
+        class="sideNavItem"
+        [class.active]="activeTab() === 'datos'"
+        (click)="setTab('datos')"
+        type="button"
+      >
+        <span class="sideNavIcon">👤</span>
+        Mis datos
+      </button>
+      <button
+        class="sideNavItem"
+        [class.active]="activeTab() === 'direcciones'"
+        (click)="setTab('direcciones')"
+        type="button"
+      >
+        <span class="sideNavIcon">📍</span>
+        Mis direcciones
+      </button>
+      <a class="sideNavItem" routerLink="/compras">
+        <span class="sideNavIcon">🛍️</span>
+        Mis compras
+      </a>
+      <button
+        class="sideNavItem sideNavDanger"
+        type="button"
+        (click)="openDeleteConfirm()"
+      >
+        <span class="sideNavIcon">🗑️</span>
+        Eliminar cuenta
+      </button>
+    </nav>
+  </aside>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="perfilMain">
+
+    <!-- TAB: DATOS PERSONALES -->
+    @if (activeTab() === 'datos') {
+      <section class="sectionCard">
+        <header class="sectionHeader">
+          <h2>Datos personales</h2>
+          <p>Actualiza tu nombre, apellido y teléfono de contacto.</p>
+        </header>
+
+        <div class="sectionBody">
+          <div class="infoRow">
+            <span class="infoLabel">Correo electrónico</span>
+            <span class="infoValue">{{ user()?.correo }}</span>
+            <span class="chip verified">Verificado</span>
+          </div>
+
+          <div class="formGrid2">
+            <div class="field">
+              <label for="fNombre">Nombre <span class="req">*</span></label>
+              <input
+                id="fNombre"
+                class="input"
+                type="text"
+                placeholder="Tu nombre"
+                [(ngModel)]="formNombre"
+                name="nombre"
+              />
+            </div>
+            <div class="field">
+              <label for="fApellido">Apellido <span class="req">*</span></label>
+              <input
+                id="fApellido"
+                class="input"
+                type="text"
+                placeholder="Tu apellido"
+                [(ngModel)]="formApellido"
+                name="apellido"
+              />
+            </div>
+            <div class="field span2">
+              <label for="fTelefono">Teléfono</label>
+              <input
+                id="fTelefono"
+                class="input"
+                type="tel"
+                placeholder="10 dígitos"
+                [(ngModel)]="formTelefono"
+                name="telefono"
+              />
+            </div>
+          </div>
+
+          @if (datosError()) {
+            <p class="formMsg error">{{ datosError() }}</p>
+          }
+          @if (datosSuccess()) {
+            <p class="formMsg success">✓ Datos actualizados correctamente.</p>
+          }
+
+          <div class="sectionFooter">
+            <button
+              class="btn primary"
+              type="button"
+              (click)="saveDatos()"
+              [disabled]="datosLoading()"
+            >
+              {{ datosLoading() ? 'Guardando…' : 'Guardar cambios' }}
+            </button>
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- TAB: DIRECCIONES -->
+    @if (activeTab() === 'direcciones') {
+      <section class="sectionCard">
+        <header class="sectionHeader">
+          <div>
+            <h2>Mis direcciones</h2>
+            <p>Direcciones de entrega guardadas en tu cuenta.</p>
+          </div>
+          <button class="btn primary" type="button" (click)="openNewAddr()">
+            + Agregar dirección
+          </button>
+        </header>
+
+        <div class="sectionBody">
+          @if (dirLoading()) {
+            <div class="stateMsg">Cargando direcciones…</div>
+          } @else if (dirError()) {
+            <div class="stateMsg error">{{ dirError() }}</div>
+          } @else if (direcciones().length === 0) {
+            <div class="emptyState">
+              <span class="emptyIcon">📍</span>
+              <strong>No tienes direcciones guardadas</strong>
+              <p>Agrega una dirección de entrega para usarla en tus compras.</p>
+              <button class="btn primary" type="button" (click)="openNewAddr()">
+                Agregar mi primera dirección
+              </button>
+            </div>
+          } @else {
+            <div class="addrList">
+              @for (addr of direcciones(); track addr.id) {
+                <div class="addrCard" [class.principal]="addr.es_principal">
+                  <div class="addrCardHead">
+                    <span class="addrAlias">{{ addr.alias }}</span>
+                    @if (addr.es_principal) {
+                      <span class="chip principal">Principal</span>
+                    }
+                  </div>
+                  <p class="addrText">
+                    {{ addr.calle }} {{ addr.numero_ext }}
+                    @if (addr.numero_int) { Int. {{ addr.numero_int }} }
+                  </p>
+                  <p class="addrText">Col. {{ addr.colonia }}, {{ addr.ciudad }}, {{ addr.estado }}</p>
+                  <p class="addrText">C.P. {{ addr.codigo_postal }}</p>
+                  @if (addr.referencias) {
+                    <p class="addrRefs">Ref: {{ addr.referencias }}</p>
+                  }
+                  <div class="addrActions">
+                    <button class="btn ghost sm" type="button" (click)="openEditAddr(addr)">Editar</button>
+                    @if (!addr.es_principal) {
+                      <button class="btn ghost sm" type="button" (click)="setPrincipal(addr.id)">
+                        Marcar como principal
+                      </button>
+                    }
+                    <button class="btn danger sm" type="button" (click)="deleteAddr(addr.id)">Eliminar</button>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </section>
+    }
+
+  </main>
+</div>
+
+<!-- MODAL: FORMULARIO DE DIRECCIÓN -->
+@if (showAddrForm()) {
+  <div class="modalBackdrop" (click)="closeAddrForm()">
+    <div class="modalBox" (click)="$event.stopPropagation()">
+      <div class="modalHeader">
+        <h3>{{ editingAddr() ? 'Editar dirección' : 'Nueva dirección' }}</h3>
+        <button class="modalClose" type="button" (click)="closeAddrForm()" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="modalBody">
+        <div class="field">
+          <label for="aAlias">Etiqueta (ej. Casa, Trabajo)</label>
+          <input id="aAlias" class="input" type="text" placeholder="Casa" [(ngModel)]="addrAlias" name="aAlias" />
+        </div>
+
+        <div class="formGrid2">
+          <div class="field span2">
+            <label for="aCalle">Calle <span class="req">*</span></label>
+            <input id="aCalle" class="input" [class.inputErr]="!!addrFieldErrors()['calle']" type="text" placeholder="Nombre de la calle" [(ngModel)]="addrCalle" name="aCalle" />
+            @if (addrFieldErrors()['calle']) {
+              <span class="inlineErr" role="alert">{{ addrFieldErrors()['calle'] }}</span>
+            }
+          </div>
+          <div class="field">
+            <label for="aNumExt">Número exterior <span class="req">*</span></label>
+            <input id="aNumExt" class="input" [class.inputErr]="!!addrFieldErrors()['numExt']" type="text" placeholder="123" [(ngModel)]="addrNumExt" name="aNumExt" />
+            @if (addrFieldErrors()['numExt']) {
+              <span class="inlineErr" role="alert">{{ addrFieldErrors()['numExt'] }}</span>
+            }
+          </div>
+          <div class="field">
+            <label for="aNumInt">Número interior</label>
+            <input id="aNumInt" class="input" type="text" placeholder="Ej. Depto 4B" [(ngModel)]="addrNumInt" name="aNumInt" />
+          </div>
+          <div class="field span2">
+            <label for="aColonia">Colonia / Fraccionamiento <span class="req">*</span></label>
+            <input id="aColonia" class="input" [class.inputErr]="!!addrFieldErrors()['colonia']" type="text" placeholder="Colonia" [(ngModel)]="addrColonia" name="aColonia" />
+            @if (addrFieldErrors()['colonia']) {
+              <span class="inlineErr" role="alert">{{ addrFieldErrors()['colonia'] }}</span>
+            }
+          </div>
+          <div class="field">
+            <label for="aCiudad">Ciudad / Municipio <span class="req">*</span></label>
+            <input id="aCiudad" class="input" [class.inputErr]="!!addrFieldErrors()['ciudad']" type="text" placeholder="Ciudad" [(ngModel)]="addrCiudad" name="aCiudad" />
+            @if (addrFieldErrors()['ciudad']) {
+              <span class="inlineErr" role="alert">{{ addrFieldErrors()['ciudad'] }}</span>
+            }
+          </div>
+          <div class="field">
+            <label for="aCP">Código postal <span class="req">*</span></label>
+            <input id="aCP" class="input" [class.inputErr]="!!addrFieldErrors()['cp']" type="text" placeholder="00000" maxlength="5" [(ngModel)]="addrCP" name="aCP" />
+            @if (addrFieldErrors()['cp']) {
+              <span class="inlineErr" role="alert">{{ addrFieldErrors()['cp'] }}</span>
+            }
+          </div>
+          <div class="field span2">
+            <label for="aEstado">Estado <span class="req">*</span></label>
+            <select id="aEstado" class="input" [class.inputErr]="!!addrFieldErrors()['estado']" [(ngModel)]="addrEstado" name="aEstado">
+              <option value="">Selecciona un estado</option>
+              @for (e of estadosList; track e) {
+                <option [value]="e">{{ e }}</option>
+              }
+            </select>
+            @if (addrFieldErrors()['estado']) {
+              <span class="inlineErr" role="alert">{{ addrFieldErrors()['estado'] }}</span>
+            }
+          </div>
+          <div class="field span2">
+            <label for="aRefs">Referencias (opcional)</label>
+            <input id="aRefs" class="input" type="text" placeholder="Ej. Entre calle Juárez y Morelos, casa azul" [(ngModel)]="addrRefs" name="aRefs" />
+          </div>
+          <div class="field span2">
+            <label class="checkField">
+              <input type="checkbox" [(ngModel)]="addrPrincipal" name="aPrincipal" />
+              Establecer como dirección principal
+            </label>
+          </div>
+        </div>
+
+        @if (addrError()) {
+          <p class="formMsg error">{{ addrError() }}</p>
+        }
+      </div>
+
+      <div class="modalFooter">
+        <button class="btn ghost" type="button" (click)="closeAddrForm()">Cancelar</button>
+        <button class="btn primary" type="button" (click)="saveAddr()" [disabled]="addrSaving()">
+          {{ addrSaving() ? 'Guardando…' : (editingAddr() ? 'Actualizar' : 'Guardar dirección') }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+
+<!-- MODAL: CONFIRMACIÓN DE ELIMINACIÓN DE CUENTA -->
+@if (showDeleteConfirm()) {
+  <div class="modalBackdrop" (click)="closeDeleteConfirm()">
+    <div class="modalBox deleteBox" (click)="$event.stopPropagation()">
+      <div class="modalHeader deleteHeader">
+        <h3>⚠️ Eliminar cuenta</h3>
+        <button class="modalClose" type="button" (click)="closeDeleteConfirm()" aria-label="Cerrar">✕</button>
+      </div>
+
+      <div class="modalBody">
+        <p class="deleteWarning">
+          Esta acción es <strong>permanente e irreversible</strong>. Se eliminarán:
+        </p>
+        <ul class="deleteList">
+          <li>Tu cuenta y datos personales</li>
+          <li>Todo tu historial de compras y pedidos</li>
+          <li>Todas tus direcciones guardadas</li>
+        </ul>
+        <p class="deleteConfirmLabel">
+          Para confirmar, escribe <strong>ELIMINAR</strong> en el campo:
+        </p>
+        <input
+          class="input deleteInput"
+          type="text"
+          placeholder="Escribe ELIMINAR"
+          [value]="deleteConfirmInput()"
+          (input)="deleteConfirmInput.set($any($event.target).value)"
+          autocomplete="off"
+        />
+        @if (deleteError()) {
+          <p class="formMsg error">{{ deleteError() }}</p>
+        }
+      </div>
+
+      <div class="modalFooter">
+        <button class="btn ghost" type="button" (click)="closeDeleteConfirm()">Cancelar</button>
+        <button
+          class="btn danger"
+          type="button"
+          (click)="confirmDeleteAccount()"
+          [disabled]="deleteConfirmInput() !== 'ELIMINAR' || deleteLoading()"
+        >
+          {{ deleteLoading() ? 'Eliminando…' : 'Eliminar mi cuenta' }}
+        </button>
+      </div>
+    </div>
+  </div>
+}

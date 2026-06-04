@@ -1,0 +1,390 @@
+/* ─── Page layout ─────────────────────────────────────────────────── */
+.adminPage {
+  padding: 2rem;
+  background: #f4f6fa;
+  min-height: calc(100vh - 120px);
+}
+
+.adminEyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6366f1;
+}
+
+.adminPageHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.adminTitle {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin: 0.25rem 0 0;
+}
+
+/* ─── Stats ──────────────────────────────────────────────────────── */
+.adminStats {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.statCard {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 110px;
+}
+
+.statValue {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+  color: #1a1a2e;
+}
+
+.statLabel {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.statGreen { color: #16a34a; }
+.statRed   { color: #dc2626; }
+
+/* ─── Table ──────────────────────────────────────────────────────── */
+.tableWrapper {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  overflow: auto;
+}
+
+.adminTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.adminTable th {
+  background: #f8fafc;
+  padding: 0.8rem 1rem;
+  text-align: left;
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+  white-space: nowrap;
+}
+
+.adminTable td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #f1f5f9;
+  color: #334155;
+  vertical-align: middle;
+}
+
+.adminTable tr:last-child td { border-bottom: none; }
+.adminTable tbody tr:hover td { background: #f8fafc; }
+.clickableRow { cursor: pointer; }
+.clickableRow:hover td { background: #f5f3ff !important; }
+
+.tdId   { color: #94a3b8; font-size: 0.8rem; width: 48px; }
+.tdImg  { width: 64px; }
+.tdName { font-weight: 600; max-width: 200px; }
+.tdPrice { font-weight: 700; color: #1a1a2e; white-space: nowrap; }
+.tdActions { white-space: nowrap; text-align: right; }
+
+.adminThumb {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #f1f5f9;
+  display: block;
+}
+
+.noImg { color: #cbd5e1; }
+
+/* ─── Stock badge ────────────────────────────────────────────────── */
+.stockBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 0.2rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.stockBadge.inStock    { background: #dcfce7; color: #15803d; }
+.stockBadge.outOfStock { background: #fee2e2; color: #dc2626; }
+
+/* ─── Action buttons ─────────────────────────────────────────────── */
+.actionBtn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.3rem 0.4rem;
+  border-radius: 7px;
+  font-size: 1rem;
+  transition: background 0.15s;
+  margin-left: 0.2rem;
+}
+.actionBtn:hover { background: #f1f5f9; }
+
+/* ─── State messages ─────────────────────────────────────────────── */
+.adminState {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: #64748b;
+  font-size: 1rem;
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+}
+.adminError { color: #dc2626; }
+
+/* ─── Modal backdrop + panel ─────────────────────────────────────── */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 200;
+}
+
+.modalPanel {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border-radius: 20px;
+  width: min(640px, 95vw);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  z-index: 201;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.modalHeader h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.modalClose {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #64748b;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s;
+}
+.modalClose:hover { background: #f1f5f9; }
+
+.modalBody {
+  padding: 1.5rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.modalFooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+/* ─── Form grid ──────────────────────────────────────────────────── */
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field span {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.span2 { grid-column: span 2; }
+
+.input {
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 0.6rem 0.85rem;
+  font-size: 0.9rem;
+  font-family: inherit;
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.15s;
+  color: #1a1a2e;
+  background: #fff;
+}
+.input:focus { border-color: #6366f1; }
+
+.textarea { resize: vertical; min-height: 80px; }
+
+.formError {
+  margin-top: 1rem;
+  padding: 0.7rem 1rem;
+  background: #fee2e2;
+  color: #dc2626;
+  border-radius: 10px;
+  font-size: 0.85rem;
+}
+
+/* ─── Delete confirm dialog ──────────────────────────────────────── */
+.confirmDialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border-radius: 20px;
+  padding: 2rem;
+  width: min(360px, 90vw);
+  text-align: center;
+  z-index: 201;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.22);
+}
+
+.confirmIcon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+.confirmDialog h3 { margin: 0 0 0.5rem; font-size: 1.2rem; color: #1a1a2e; }
+.confirmDialog p  { color: #64748b; margin: 0 0 1.5rem; font-size: 0.9rem; }
+
+.confirmActions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+/* ─── Buttons ────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.6rem 1.25rem;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s, transform 0.1s;
+  text-decoration: none;
+  font-family: inherit;
+}
+.btn:hover:not(:disabled) { opacity: 0.88; }
+.btn:active:not(:disabled) { transform: scale(0.98); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.btn.primary { background: #6366f1; color: #fff; }
+.btn.ghost   { background: transparent; border: 1.5px solid #e2e8f0; color: #374151; }
+.btn.danger  { background: #dc2626; color: #fff; }
+
+/* ─── Pagination ─────────────────────────────────────────────────── */
+.paginationWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 1.25rem 0 0.5rem;
+}
+
+.paginationInfo {
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.pagination {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pageBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+  color: #374151;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  font-family: inherit;
+}
+
+.pageBtn:hover:not(:disabled) {
+  background: #f5f3ff;
+  border-color: #6366f1;
+  color: #6366f1;
+}
+
+.pageBtn.active {
+  background: #6366f1;
+  border-color: #6366f1;
+  color: #fff;
+}
+
+.pageBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ─── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .adminPage { padding: 1rem; }
+  .adminPageHeader { flex-direction: column; }
+  .formGrid { grid-template-columns: 1fr; }
+  .span2 { grid-column: span 1; }
+  .adminTable { font-size: 0.8rem; }
+}

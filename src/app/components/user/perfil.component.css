@@ -1,0 +1,525 @@
+/* ── Layout ─────────────────────────────────── */
+.perfilPage {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  gap: 24px;
+  align-items: start;
+  padding: 24px 0;
+}
+
+/* ── Sidebar ─────────────────────────────────── */
+.perfilSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.avatarCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 28px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+}
+
+.avatarCircle {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #7c3aed, #6366f1);
+  color: #fff;
+  font-size: 34px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: -.02em;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(124, 58, 237, .35);
+}
+
+.avatarInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.avatarName {
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.avatarEmail {
+  color: var(--muted);
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.avatarSince {
+  color: var(--muted-2);
+  font-size: 12px;
+}
+
+/* Side nav */
+.sideNav {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sideNavItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border: none;
+  background: transparent;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  transition: background .15s ease, color .15s ease;
+}
+
+.sideNavItem:last-child {
+  border-bottom: none;
+}
+
+.sideNavItem:hover {
+  background: var(--card-strong);
+  color: var(--primary);
+}
+
+.sideNavItem.active {
+  background: var(--card-strong);
+  color: var(--primary);
+  border-left: 3px solid var(--primary);
+}
+
+.sideNavIcon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+/* ── Main content ─────────────────────────────── */
+.perfilMain {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sectionCard {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 28px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.sectionHeader h2 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.sectionHeader p {
+  margin-top: 4px;
+  font-size: 13.5px;
+}
+
+.sectionBody {
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.sectionFooter {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 4px;
+}
+
+/* ── Info row (correo) ─────────────────────────── */
+.infoRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.infoLabel {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+.infoValue {
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  flex: 1;
+}
+
+/* ── Form grid ─────────────────────────────────── */
+.formGrid2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 13px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.req {
+  color: var(--danger);
+}
+
+.span2 {
+  grid-column: 1 / -1;
+}
+
+/* ── Messages ─────────────────────────────────── */
+.formMsg {
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: 10px;
+  margin: 0;
+}
+
+.formMsg.error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.formMsg.success {
+  background: #f0fdf4;
+  color: #15803d;
+  border: 1px solid #bbf7d0;
+}
+
+/* ── Chips ─────────────────────────────────────── */
+.chip.verified {
+  background: #f0fdf4;
+  color: #15803d;
+  border-color: #86efac;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+}
+
+.chip.principal {
+  background: #f5f3ff;
+  color: var(--primary);
+  border-color: #c4b5fd;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+}
+
+/* ── Address list ──────────────────────────────── */
+.addrList {
+  display: grid;
+  gap: 14px;
+}
+
+.addrCard {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #fff;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.addrCard.principal {
+  border-color: #c4b5fd;
+  background: #f5f3ff;
+  box-shadow: 0 0 0 3px rgba(124, 58, 237, .08);
+}
+
+.addrCardHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 4px;
+}
+
+.addrAlias {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.addrText {
+  font-size: 13.5px;
+  color: var(--text);
+  margin: 0;
+}
+
+.addrRefs {
+  font-size: 12.5px;
+  color: var(--muted);
+  margin: 0;
+  font-style: italic;
+}
+
+.addrActions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.btn.sm {
+  padding: 6px 12px;
+  font-size: 12.5px;
+  border-radius: 8px;
+}
+
+/* ── Empty state ───────────────────────────────── */
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.emptyIcon {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.emptyState strong {
+  font-size: 16px;
+  color: var(--text);
+}
+
+.emptyState p {
+  font-size: 13.5px;
+}
+
+.stateMsg {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.stateMsg.error {
+  color: #b91c1c;
+}
+
+/* ── Modal ─────────────────────────────────────── */
+.modalBackdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, .55);
+  backdrop-filter: blur(2px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modalBox {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .22);
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modalHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modalHeader h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.modalClose {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--muted);
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: background .15s ease;
+}
+
+.modalClose:hover {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.modalBody {
+  padding: 22px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modalFooter {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  padding: 16px 24px;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+/* ── Danger zone (eliminar cuenta) ─────────────────── */
+.sideNavDanger {
+  color: #b91c1c;
+}
+
+.sideNavDanger:hover {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.deleteBox {
+  max-width: 480px;
+}
+
+.deleteHeader h3 {
+  color: #b91c1c;
+}
+
+.deleteWarning {
+  margin: 0;
+  font-size: 14px;
+  color: #374151;
+  line-height: 1.6;
+}
+
+.deleteList {
+  margin: 0;
+  padding-left: 20px;
+  font-size: 13.5px;
+  color: #4b5563;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.deleteConfirmLabel {
+  margin: 0;
+  font-size: 13.5px;
+  color: #374151;
+}
+
+.deleteInput {
+  border-color: #fca5a5;
+}
+
+.deleteInput:focus {
+  border-color: #ef4444;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, .15);
+}
+
+/* ── Responsive ─────────────────────────────────── */
+@media (max-width: 860px) {
+  .perfilPage {
+    grid-template-columns: 1fr;
+  }
+
+  .perfilSidebar {
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .avatarCard {
+    flex-direction: row;
+    text-align: left;
+    min-width: 260px;
+  }
+
+  .sideNav {
+    flex-direction: row;
+    min-width: 220px;
+  }
+
+  .sideNavItem {
+    border-bottom: none;
+    border-right: 1px solid var(--border);
+    white-space: nowrap;
+  }
+
+  .sideNavItem:last-child {
+    border-right: none;
+  }
+
+  .sideNavItem.active {
+    border-left: none;
+    border-bottom: 3px solid var(--primary);
+  }
+
+  .formGrid2 {
+    grid-template-columns: 1fr;
+  }
+
+  .span2 {
+    grid-column: 1;
+  }
+
+  .sectionHeader {
+    flex-direction: column;
+    gap: 12px;
+  }
+}

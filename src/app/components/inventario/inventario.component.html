@@ -1,0 +1,190 @@
+<div class="adminPage">
+
+  <div class="adminPageHeader">
+    <div>
+      <span class="adminEyebrow">Panel de administración</span>
+      <h1 class="adminTitle">Inventario de Productos</h1>
+    </div>
+    <button class="btn primary" type="button" (click)="openAdd()">+ Nuevo producto</button>
+  </div>
+
+  <div class="adminStats">
+    <div class="statCard">
+      <span class="statValue">{{ totalProductos() }}</span>
+      <span class="statLabel">Total productos</span>
+    </div>
+    <div class="statCard">
+      <span class="statValue statGreen">{{ enStock() }}</span>
+      <span class="statLabel">En stock</span>
+    </div>
+    <div class="statCard">
+      <span class="statValue statRed">{{ sinStock() }}</span>
+      <span class="statLabel">Sin stock</span>
+    </div>
+  </div>
+
+  @if (loading()) {
+    <div class="adminState">Cargando productos...</div>
+  } @else if (error()) {
+    <div class="adminState adminError">{{ error() }}</div>
+  } @else if (productos().length === 0) {
+    <div class="adminState">No hay productos registrados. Agrega el primero.</div>
+  } @else if (filteredProductos().length === 0) {
+    <div class="adminState">No se encontraron resultados para "{{ query() }}".</div>
+  } @else {
+    <div class="tableWrapper">
+      <table class="adminTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Imagen</th>
+            <th>Nombre</th>
+            <th>Marca</th>
+            <th>Modelo</th>
+            <th>Tipo de pieza</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of paginatedProductos(); track p.id) {
+            <tr class="clickableRow" (click)="navigateToDetalle(p.id)" title="Ver detalles del producto">
+              <td class="tdId">{{ p.id }}</td>
+              <td class="tdImg">
+                @if (p.imagen) {
+                  <img [src]="p.imagen" [alt]="p.nombre" class="adminThumb" loading="lazy" />
+                } @else {
+                  <span class="noImg">—</span>
+                }
+              </td>
+              <td class="tdName">{{ p.nombre }}</td>
+              <td>{{ p.marca || '—' }}</td>
+              <td>{{ p.modelo || '—' }}</td>
+              <td>{{ p.tipo_pieza || '—' }}</td>
+              <td class="tdPrice">{{ p.precio | currency:'MXN' }}</td>
+              <td>
+                <span class="stockBadge" [class.inStock]="p.stock > 0" [class.outOfStock]="p.stock === 0">
+                  {{ p.stock }}
+                </span>
+              </td>
+              <td class="tdActions">
+                <button class="actionBtn" type="button" (click)="$event.stopPropagation(); openEdit(p)" title="Editar">✏️</button>
+                <button class="actionBtn" type="button" (click)="$event.stopPropagation(); confirmDelete(p.id)" title="Eliminar">🗑️</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (totalPages() > 1) {
+      <div class="paginationWrapper">
+        <span class="paginationInfo">{{ paginationInfo() }}</span>
+        <nav class="pagination" aria-label="Paginación">
+          <button class="pageBtn" type="button" (click)="prevPage()" [disabled]="currentPage() === 1">‹ Anterior</button>
+          @for (page of pages(); track page) {
+            <button class="pageBtn" type="button" [class.active]="page === currentPage()" (click)="goToPage(page)">{{ page }}</button>
+          }
+          <button class="pageBtn" type="button" (click)="nextPage()" [disabled]="currentPage() === totalPages()">Siguiente ›</button>
+        </nav>
+      </div>
+    }
+  }
+
+</div>
+
+@if (formMode()) {
+  <div class="modalBackdrop" (click)="closeForm()"></div>
+  <div class="modalPanel" role="dialog" aria-modal="true">
+    <div class="modalHeader">
+      <h2>{{ formMode() === 'add' ? 'Nuevo producto' : 'Editar producto' }}</h2>
+      <button class="modalClose" type="button" (click)="closeForm()" aria-label="Cerrar">✕</button>
+    </div>
+
+    <div class="modalBody">
+      <div class="formGrid">
+        <label class="field span2">
+          <span>Nombre *</span>
+          <input class="input" type="text" [value]="nombre()"
+            (input)="setNombre(($any($event.target)).value)"
+            placeholder="Nombre del producto" />
+        </label>
+
+        <label class="field span2">
+          <span>Descripción</span>
+          <textarea class="input textarea" rows="3" [value]="descripcion()"
+            (input)="setDescripcion(($any($event.target)).value)"
+            placeholder="Descripción del producto"></textarea>
+        </label>
+
+        <label class="field">
+          <span>Precio (MXN) *</span>
+          <input class="input" type="number" min="0" step="0.01"
+            [value]="precio()"
+            (input)="setPrecio(($any($event.target)).value)"
+            placeholder="0.00" />
+        </label>
+
+        <label class="field">
+          <span>Stock *</span>
+          <input class="input" type="number" min="0"
+            [value]="stock()"
+            (input)="setStock(($any($event.target)).value)"
+            placeholder="0" />
+        </label>
+
+        <label class="field">
+          <span>Marca</span>
+          <input class="input" type="text" [value]="marca()"
+            (input)="setMarca(($any($event.target)).value)"
+            placeholder="Ej: Toyota" />
+        </label>
+
+        <label class="field">
+          <span>Modelo</span>
+          <input class="input" type="text" [value]="modelo()"
+            (input)="setModelo(($any($event.target)).value)"
+            placeholder="Ej: Corolla" />
+        </label>
+
+        <label class="field span2">
+          <span>Tipo de pieza</span>
+          <input class="input" type="text" [value]="tipo_pieza()"
+            (input)="setTipoPieza(($any($event.target)).value)"
+            placeholder="Ej: Motor, Frenos, Suspensión" />
+        </label>
+
+        <label class="field span2">
+          <span>URL de imagen</span>
+          <input class="input" type="url" [value]="imagen()"
+            (input)="setImagen(($any($event.target)).value)"
+            placeholder="https://..." />
+        </label>
+      </div>
+
+      @if (formError()) {
+        <div class="formError">{{ formError() }}</div>
+      }
+    </div>
+
+    <div class="modalFooter">
+      <button class="btn ghost" type="button" (click)="closeForm()">Cancelar</button>
+      <button class="btn primary" type="button" (click)="submit()" [disabled]="saving()">
+        {{ saving() ? 'Guardando…' : (formMode() === 'add' ? 'Crear producto' : 'Guardar cambios') }}
+      </button>
+    </div>
+  </div>
+}
+
+@if (deleteConfirmId()) {
+  <div class="modalBackdrop" (click)="cancelDelete()"></div>
+  <div class="confirmDialog" role="alertdialog" aria-modal="true">
+    <div class="confirmIcon">⚠️</div>
+    <h3>¿Eliminar producto?</h3>
+    <p>Esta acción no puede deshacerse.</p>
+    <div class="confirmActions">
+      <button class="btn ghost" type="button" (click)="cancelDelete()">Cancelar</button>
+      <button class="btn danger" type="button" (click)="deleteProduct()">Sí, eliminar</button>
+    </div>
+  </div>
+}

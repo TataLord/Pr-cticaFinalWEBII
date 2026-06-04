@@ -1,0 +1,134 @@
+<div class="detallePage">
+
+  <div class="detalleNav">
+    <button class="btn ghost backBtn" type="button" (click)="goBack()">
+      ← Volver
+    </button>
+    @if (!isAdmin()) {
+      <a class="breadCrumb" routerLink="/">Catálogo</a>
+    } @else {
+      <a class="breadCrumb" routerLink="/admin/inventario">Inventario</a>
+    }
+    <span class="breadSep">›</span>
+    @if (producto()) {
+      <span class="breadCurrent">{{ producto()!.name }}</span>
+    }
+  </div>
+
+  @if (loading()) {
+    <div class="detalleState">
+      <div class="skeletonLayout">
+        <div class="skeletonImg"></div>
+        <div class="skeletonBody">
+          <div class="skeletonLine wide"></div>
+          <div class="skeletonLine short"></div>
+          <div class="skeletonLine medium"></div>
+          <div class="skeletonLine medium"></div>
+        </div>
+      </div>
+    </div>
+  } @else if (errorMsg() || !producto()) {
+    <div class="detalleState detalleError">
+      <span class="errorIcon">🔍</span>
+      <h2>Producto no encontrado</h2>
+      <p>{{ errorMsg() ?? 'Este producto no está disponible.' }}</p>
+      @if (!isAdmin()) {
+        <a class="btn primary" routerLink="/">Ver catálogo</a>
+      } @else {
+        <a class="btn primary" routerLink="/admin/inventario">Ir al inventario</a>
+      }
+    </div>
+  } @else {
+    <article class="detalleCard">
+
+      <!-- Imagen -->
+      <div class="detalleMedia">
+        <img
+          class="detalleImg"
+          [src]="producto()!.imageUrl || fallbackImageUrl"
+          [alt]="producto()!.name"
+          loading="eager"
+          (error)="onImageError($event)"
+        />
+        <span class="detalleBadge" [class.out]="!producto()!.inStock">
+          @if (producto()!.inStock) { En stock } @else { Agotado }
+        </span>
+      </div>
+
+      <!-- Información -->
+      <div class="detalleInfo">
+
+        <div class="detalleTop">
+          <h1 class="detalleName">{{ producto()!.name }}</h1>
+          <div class="detallePrice">{{ producto()!.price | currency:'MXN' }}</div>
+        </div>
+
+        @if (producto()!.category) {
+          <div class="detalleMeta">
+            @for (tag of producto()!.category.split(' · '); track tag) {
+              <span class="chip">{{ tag }}</span>
+            }
+          </div>
+        }
+
+        <div class="detalleStockRow">
+          @if (producto()!.inStock) {
+            <span class="stockDot green"></span>
+            <span class="stockText">
+              <strong>{{ producto()!.stock }}</strong> unidades disponibles
+            </span>
+          } @else {
+            <span class="stockDot red"></span>
+            <span class="stockText outText">Sin existencias actualmente</span>
+          }
+        </div>
+
+        @if (producto()!.description) {
+          <div class="detalleDesc">
+            <h3>Descripción del producto</h3>
+            <p>{{ producto()!.description }}</p>
+          </div>
+        }
+
+        <!-- Acciones: cliente -->
+        @if (!isAdmin()) {
+          <div class="detalleActions">
+            <button
+              class="btn primary actionBtn"
+              type="button"
+              [disabled]="!producto()!.inStock"
+              (click)="comprarAhora()"
+            >
+              Comprar ahora
+            </button>
+            <button
+              class="btn ghost actionBtn"
+              type="button"
+              [disabled]="!producto()!.inStock"
+              (click)="agregar()"
+            >
+              Agregar al carrito
+            </button>
+          </div>
+          @if (cartMsg()) {
+            <div class="cartToastLocal" role="status">{{ cartMsg() }}</div>
+          }
+        }
+
+        <!-- Acciones: admin -->
+        @if (isAdmin()) {
+          <div class="detalleActions">
+            <a class="btn primary actionBtn" routerLink="/admin/inventario">
+              Ir al inventario
+            </a>
+          </div>
+          <p class="adminNote">
+            Para editar o eliminar este producto, usa el panel de inventario.
+          </p>
+        }
+
+      </div>
+    </article>
+  }
+
+</div>
